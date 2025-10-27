@@ -198,6 +198,8 @@
             border: 1px solid #475569;
             min-width: 200px;
             z-index: 1000;
+            max-height: 80vh;
+            overflow-y: auto;
         }
 
         .legend h4 {
@@ -278,16 +280,57 @@
             display: none;
         }
 
+        /* Custom icon styles */
+        .custom-icon-wrapper {
+            background: transparent !important;
+            border: none !important;
+        }
+
+        .custom-marker {
+            font-size: 24px;
+            text-align: center;
+            line-height: 30px;
+            text-shadow: 0 0 3px rgba(0, 0, 0, 0.8), 0 0 6px rgba(0, 0, 0, 0.5);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+            transition: transform 0.2s ease;
+        }
+
+        .custom-marker:hover {
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+
+        /* Specific plant type colors via emoji filters */
+        .gas-plant { filter: hue-rotate(200deg) brightness(1.2); }
+        .coal-plant { filter: grayscale(0.3) brightness(0.8); }
+        .oil-plant { filter: hue-rotate(30deg) saturate(1.5); }
+        .wind-farm { filter: hue-rotate(180deg) brightness(1.1); }
+        .solar-plant { filter: hue-rotate(40deg) brightness(1.3); }
+        .hydro-plant { filter: hue-rotate(200deg) brightness(1.2); }
+        .biomass-plant { filter: hue-rotate(90deg) saturate(1.2); }
+        .station-400 { color: #dc2626; font-size: 20px; }
+        .station-220 { color: #f59e0b; font-size: 18px; }
+        .station-110 { color: #10b981; font-size: 16px; }
+
+        /* Enhanced popup styling */
         .leaflet-popup-content-wrapper {
-            background: rgba(15, 23, 42, 0.95);
-            border: 1px solid #475569;
-            border-radius: 8px;
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 41, 59, 0.98) 100%);
+            border: 2px solid #475569;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
             color: #e2e8f0;
         }
 
         .leaflet-popup-content {
             margin: 12px 15px;
             line-height: 1.4;
+        }
+
+        .leaflet-popup-tip {
+            background: rgba(15, 23, 42, 0.98);
+            border: 2px solid #475569;
+            border-top: none;
+            border-right: none;
         }
 
         .popup-title {
@@ -521,41 +564,7 @@
                 </div>
             </div>
 
-<<<<<<< HEAD
 
-=======
-            <div class="stats-container">
-                <h3 style="font-size: 13px; font-weight: 600; margin-bottom: 12px; color: #60a5fa;">Real-Time Grid Stats</h3>
-                <div class="stat-item">
-                    <span class="stat-label">Frequency</span>
-                    <span class="stat-value" id="frequency">50.00 Hz</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">System Demand</span>
-                    <span class="stat-value" id="demand">4,234 MW</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Wind Generation</span>
-                    <span class="stat-value" id="windGen">1,847 MW</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Renewable %</span>
-                    <span class="stat-value" id="renewablePct">54%</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Interconnector</span>
-                    <span class="stat-value" id="interconnector">+123 MW</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">CO₂ Intensity</span>
-                    <span class="stat-value" id="co2">357 g/kWh</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Last Update</span>
-                    <span class="stat-value" id="lastUpdate">--:--:--</span>
-                </div>
-            </div>
->>>>>>> 58c1951 (updating data)
         </div>
 
         <div class="map-container">
@@ -584,21 +593,39 @@
                     <div class="legend-color" style="background: #10b981;"></div>
                     <span>110kV Distribution</span>
                 </div>
+                
+                <h4 style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #475569;">Power Symbols</h4>
                 <div class="legend-item">
-                    <div class="legend-color" style="background: #3b82f6;"></div>
-                    <span>Substations</span>
+                    <span style="font-size: 18px; margin-right: 8px;">⚡</span>
+                    <span>Gas/Power Plants</span>
                 </div>
                 <div class="legend-item">
-                    <div class="legend-color" style="background: #8b5cf6;"></div>
-                    <span>Wind/Interconnectors</span>
+                    <span style="font-size: 18px; margin-right: 8px;">🎡</span>
+                    <span>Wind Farms</span>
                 </div>
                 <div class="legend-item">
-                    <div class="legend-color" style="background: #06b6d4;"></div>
-                    <span>Power Plants</span>
+                    <span style="font-size: 18px; margin-right: 8px;">☀️</span>
+                    <span>Solar Plants</span>
                 </div>
                 <div class="legend-item">
-                    <div class="legend-color" style="background: #ef4444;"></div>
-                    <span>Heat Map/Analytics</span>
+                    <span style="font-size: 18px; margin-right: 8px;">💧</span>
+                    <span>Hydro Plants</span>
+                </div>
+                <div class="legend-item">
+                    <span style="font-size: 18px; margin-right: 8px;">🌿</span>
+                    <span>Biomass Plants</span>
+                </div>
+                <div class="legend-item">
+                    <span style="font-size: 18px; margin-right: 8px; color: #dc2626;">⬛</span>
+                    <span>400kV Stations</span>
+                </div>
+                <div class="legend-item">
+                    <span style="font-size: 18px; margin-right: 8px; color: #f59e0b;">◼️</span>
+                    <span>220kV Stations</span>
+                </div>
+                <div class="legend-item">
+                    <span style="font-size: 18px; margin-right: 8px; color: #10b981;">▪️</span>
+                    <span>110kV Stations</span>
                 </div>
             </div>
         </div>
@@ -758,7 +785,6 @@
                     
                     const data = await response.json();
                     
-                    // Handle both GeoJSON and plain JSON formats
                     if (!data.features && !Array.isArray(data)) {
                         throw new Error(`Invalid data format in ${layerType}`);
                     }
@@ -795,34 +821,91 @@
                     'county': { color: '#f59e0b', weight: 2, opacity: 0.8, fillColor: 'transparent', fillOpacity: 0 },
                     'district': { color: '#3b82f6', weight: 2, opacity: 0.7, fillColor: 'transparent', fillOpacity: 0 }
                 };
-                return styles[layerType] || { color: '#64748b', weight: 2, opacity: 0.7 };
+                return styles[layerType] || { color: '#64748b', weight: 1, opacity: 0.7 };
+            }
+
+            createCustomIcon(layerType, feature) {
+                const props = feature.properties || {};
+                let iconHtml = '';
+                let className = 'custom-marker';
+                
+                switch(layerType) {
+                    case 'power-generation':
+                        const fuelType = (props.fuel_type || props.Fuel || props.type || '').toLowerCase();
+                        if (fuelType.includes('gas') || fuelType.includes('ccgt')) {
+                            iconHtml = '⚡';
+                            className += ' gas-plant';
+                        } else if (fuelType.includes('coal')) {
+                            iconHtml = '🏭';
+                            className += ' coal-plant';
+                        } else if (fuelType.includes('oil')) {
+                            iconHtml = '🛢️';
+                            className += ' oil-plant';
+                        } else if (fuelType.includes('peat')) {
+                            iconHtml = '🔥';
+                            className += ' peat-plant';
+                        } else {
+                            iconHtml = '⚡';
+                            className += ' power-plant';
+                        }
+                        break;
+                        
+                    case 'wind-farms':
+                        iconHtml = '🎡';
+                        className += ' wind-farm';
+                        break;
+                        
+                    case 'renewable-plants':
+                        const renewableType = (props.source || props.type || '').toLowerCase();
+                        if (renewableType.includes('solar')) {
+                            iconHtml = '☀️';
+                            className += ' solar-plant';
+                        } else if (renewableType.includes('hydro')) {
+                            iconHtml = '💧';
+                            className += ' hydro-plant';
+                        } else if (renewableType.includes('biomass')) {
+                            iconHtml = '🌿';
+                            className += ' biomass-plant';
+                        } else {
+                            iconHtml = '♻️';
+                            className += ' renewable-plant';
+                        }
+                        break;
+                        
+                    case 'kv400-stations':
+                        iconHtml = '⬛';
+                        className += ' station-400';
+                        break;
+                        
+                    case 'kv220-stations':
+                        iconHtml = '◼️';
+                        className += ' station-220';
+                        break;
+                        
+                    case 'kv110-stations':
+                        iconHtml = '▪️';
+                        className += ' station-110';
+                        break;
+                        
+                    default:
+                        iconHtml = '●';
+                        className += ' default-marker';
+                }
+                
+                return L.divIcon({
+                    html: `<div class="${className}">${iconHtml}</div>`,
+                    className: 'custom-icon-wrapper',
+                    iconSize: [30, 30],
+                    iconAnchor: [15, 15],
+                    popupAnchor: [0, -15]
+                });
             }
 
             getPointStyle(layerType, feature) {
                 const styles = {
-                    'kv400-stations': { 
-                        radius: 8, fillColor: '#dc2626', color: '#7f1d1d', 
-                        weight: 2, opacity: 1, fillOpacity: 0.8 
-                    },
-                    'kv220-stations': { 
-                        radius: 6, fillColor: '#f59e0b', color: '#92400e', 
-                        weight: 2, opacity: 1, fillOpacity: 0.8 
-                    },
-                    'kv110-stations': { 
-                        radius: 4, fillColor: '#10b981', color: '#064e3b', 
-                        weight: 2, opacity: 1, fillOpacity: 0.8 
-                    },
-                    'power-generation': { 
-                        radius: 10, fillColor: '#06b6d4', color: '#0e7490', 
-                        weight: 2, opacity: 1, fillOpacity: 0.9 
-                    },
-                    'wind-farms': { 
-                        radius: 6, fillColor: '#8b5cf6', color: '#5b21b6', 
-                        weight: 2, opacity: 1, fillOpacity: 0.8 
-                    },
-                    'renewable-plants': { 
-                        radius: 8, fillColor: '#22c55e', color: '#15803d', 
-                        weight: 2, opacity: 1, fillOpacity: 0.8 
+                    'boundaries': { 
+                        radius: 0, fillColor: 'transparent', color: 'transparent', 
+                        weight: 0, opacity: 0, fillOpacity: 0 
                     }
                 };
                 return styles[layerType] || { 
@@ -835,28 +918,81 @@
                 const props = feature.properties || feature;
                 let title = layerType.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
                 
-                let content = `<div class="popup-title">${title}</div>`;
+                let icon = '';
+                if (layerType === 'power-generation') icon = '⚡';
+                else if (layerType === 'wind-farms') icon = '🎡';
+                else if (layerType === 'renewable-plants') icon = '♻️';
+                else if (layerType.includes('station')) icon = '⬛';
+                else if (layerType.includes('kv')) icon = '⚡';
                 
-                const relevantProps = Object.keys(props).filter(key => 
+                let content = `<div class="popup-title">${icon} ${title}</div>`;
+                
+                const priorityFields = ['name', 'Name', 'NAME', 'Station', 'Capacity', 'capacity', 
+                                       'CAPACITY', 'Voltage', 'voltage', 'fuel_type', 'Fuel', 'type', 
+                                       'Type', 'MW', 'mw', 'Status', 'status', 'Owner', 'owner'];
+                
+                const displayedKeys = new Set();
+                
+                priorityFields.forEach(key => {
+                    if (props[key] && !displayedKeys.has(key.toLowerCase())) {
+                        displayedKeys.add(key.toLowerCase());
+                        const value = props[key];
+                        const displayKey = key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                        content += `
+                            <div class="popup-stat">
+                                <span class="popup-stat-label">${displayKey}:</span>
+                                <span class="popup-stat-value">${this.formatValue(value, key)}</span>
+                            </div>
+                        `;
+                    }
+                });
+                
+                const otherProps = Object.keys(props).filter(key => 
                     props[key] && 
+                    !displayedKeys.has(key.toLowerCase()) &&
                     key !== 'geometry' && 
-                    typeof props[key] !== 'object'
-                ).slice(0, 8);
+                    typeof props[key] !== 'object' &&
+                    !key.startsWith('_')
+                ).slice(0, 6);
 
-                relevantProps.forEach(key => {
+                otherProps.forEach(key => {
+                    const value = props[key];
+                    const displayKey = key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
                     content += `
                         <div class="popup-stat">
-                            <span class="popup-stat-label">${key.replace(/_/g, ' ')}:</span>
-                            <span class="popup-stat-value">${props[key]}</span>
+                            <span class="popup-stat-label">${displayKey}:</span>
+                            <span class="popup-stat-value">${this.formatValue(value, key)}</span>
                         </div>
                     `;
                 });
 
-                if (relevantProps.length === 0) {
+                if (displayedKeys.size === 0 && otherProps.length === 0) {
                     content += `<div class="popup-stat"><span class="popup-stat-value">No additional data available</span></div>`;
                 }
 
                 return content;
+            }
+
+            formatValue(value, key) {
+                if (key.toLowerCase().includes('capacity') || key.toLowerCase().includes('mw')) {
+                    const num = parseFloat(value);
+                    return isNaN(num) ? value : `${num.toLocaleString()} MW`;
+                }
+                if (key.toLowerCase().includes('voltage') || key.toLowerCase().includes('kv')) {
+                    const num = parseFloat(value);
+                    return isNaN(num) ? value : `${num} kV`;
+                }
+                if (key.toLowerCase().includes('population') || key.toLowerCase().includes('count')) {
+                    const num = parseFloat(value);
+                    return isNaN(num) ? value : num.toLocaleString();
+                }
+                if (key.toLowerCase().includes('date') || key.toLowerCase().includes('year')) {
+                    return value;
+                }
+                if (typeof value === 'number') {
+                    return value.toLocaleString();
+                }
+                return value;
             }
 
             async createLayer(layerType) {
@@ -868,7 +1004,6 @@
                 if (!data) return;
 
                 try {
-                    // Handle plain JSON arrays (non-GeoJSON format)
                     if (Array.isArray(data) || (!data.type && !data.features)) {
                         this.showMessage(`${layerType} contains non-spatial data - skipping map visualization`, 'info', 3000);
                         return;
@@ -882,6 +1017,12 @@
                             return {};
                         },
                         pointToLayer: (feature, latlng) => {
+                            if (['power-generation', 'wind-farms', 'renewable-plants', 
+                                 'kv400-stations', 'kv220-stations', 'kv110-stations'].includes(layerType)) {
+                                return L.marker(latlng, {
+                                    icon: this.createCustomIcon(layerType, feature)
+                                });
+                            }
                             const style = this.getPointStyle(layerType, feature);
                             return L.circleMarker(latlng, style);
                         },
